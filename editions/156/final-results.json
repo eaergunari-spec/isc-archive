@@ -1,0 +1,714 @@
+{
+  "ok": true,
+  "title": "ISC 156",
+  "ballots": [
+    {
+      "votes": [
+        {
+          "song": "Pressure",
+          "artist": "Helin",
+          "points": 12,
+          "country": "GÜNEŞ DİYARI",
+          "entry_id": 31,
+          "country_slug": "gunes-diyari",
+          "running_order": 7
+        },
+        {
+          "song": "Soul Mantra",
+          "artist": "Magnet Brain",
+          "points": 10,
+          "country": "STJOHN",
+          "entry_id": 28,
+          "country_slug": "stjohn",
+          "running_order": 4
+        },
+        {
+          "song": "1996 Expectations",
+          "artist": "Madeline Goldstein",
+          "points": 8,
+          "country": "ROLIPEA",
+          "entry_id": 26,
+          "country_slug": "rolipea",
+          "running_order": 2
+        },
+        {
+          "song": "mejores momentos",
+          "artist": "Belén Aguilera",
+          "points": 6,
+          "country": "CABURYA",
+          "entry_id": 27,
+          "country_slug": "caburya",
+          "running_order": 3
+        },
+        {
+          "song": "Love Triangle",
+          "artist": "Angèle feat. Caroline Polachek & SebastiAn",
+          "points": 4,
+          "country": "SUPERLAND",
+          "entry_id": 30,
+          "country_slug": "superland",
+          "running_order": 6
+        },
+        {
+          "song": "work",
+          "artist": "no na",
+          "points": 2,
+          "country": "VERDE VERANO",
+          "entry_id": 29,
+          "country_slug": "verde-verano",
+          "running_order": 5
+        },
+        {
+          "song": "По, По, По",
+          "artist": "Galena & Azis",
+          "points": 1,
+          "country": "UZANMIŞIM KUMSALA",
+          "entry_id": 32,
+          "country_slug": "uzanmisim-kumsala",
+          "running_order": 8
+        }
+      ],
+      "ballot_id": 191,
+      "voter_slug": "kirmizi",
+      "submitted_at": "2026-11-15T22:56:38.94341+00:00",
+      "voter_country": "KIRMIZI",
+      "voter_running_order": 1
+    },
+    {
+      "votes": [
+        {
+          "song": "Love Triangle",
+          "artist": "Angèle feat. Caroline Polachek & SebastiAn",
+          "points": 12,
+          "country": "SUPERLAND",
+          "entry_id": 30,
+          "country_slug": "superland",
+          "running_order": 6
+        },
+        {
+          "song": "work",
+          "artist": "no na",
+          "points": 10,
+          "country": "VERDE VERANO",
+          "entry_id": 29,
+          "country_slug": "verde-verano",
+          "running_order": 5
+        },
+        {
+          "song": "Soul Mantra",
+          "artist": "Magnet Brain",
+          "points": 8,
+          "country": "STJOHN",
+          "entry_id": 28,
+          "country_slug": "stjohn",
+          "running_order": 4
+        },
+        {
+          "song": "Moranaluem",
+          "artist": "LADANIVA",
+          "points": 6,
+          "country": "KIRMIZI",
+          "entry_id": 25,
+          "country_slug": "kirmizi",
+          "running_order": 1
+        },
+        {
+          "song": "mejores momentos",
+          "artist": "Belén Aguilera",
+          "points": 4,
+          "country": "CABURYA",
+          "entry_id": 27,
+          "country_slug": "caburya",
+          "running_order": 3
+        },
+        {
+          "song": "По, По, По",
+          "artist": "Galena & Azis",
+          "points": 2,
+          "country": "UZANMIŞIM KUMSALA",
+          "entry_id": 32,
+          "country_slug": "uzanmisim-kumsala",
+          "running_order": 8
+        },
+        {
+          "song": "Pressure",
+          "artist": "Helin",
+          "points": 1,
+          "country": "GÜNEŞ DİYARI",
+          "entry_id": 31,
+          "country_slug": "gunes-diyari",
+          "running_order": 7
+        }
+      ],
+      "ballot_id": 287,
+      "voter_slug": "rolipea",
+      "submitted_at": "2026-11-27T21:48:24.505284+00:00",
+      "voter_country": "ROLIPEA",
+      "voter_running_order": 2
+    },
+    {
+      "votes": [
+        {
+          "song": "Soul Mantra",
+          "artist": "Magnet Brain",
+          "points": 12,
+          "country": "STJOHN",
+          "entry_id": 28,
+          "country_slug": "stjohn",
+          "running_order": 4
+        },
+        {
+          "song": "1996 Expectations",
+          "artist": "Madeline Goldstein",
+          "points": 10,
+          "country": "ROLIPEA",
+          "entry_id": 26,
+          "country_slug": "rolipea",
+          "running_order": 2
+        },
+        {
+          "song": "Love Triangle",
+          "artist": "Angèle feat. Caroline Polachek & SebastiAn",
+          "points": 8,
+          "country": "SUPERLAND",
+          "entry_id": 30,
+          "country_slug": "superland",
+          "running_order": 6
+        },
+        {
+          "song": "Moranaluem",
+          "artist": "LADANIVA",
+          "points": 6,
+          "country": "KIRMIZI",
+          "entry_id": 25,
+          "country_slug": "kirmizi",
+          "running_order": 1
+        },
+        {
+          "song": "Pressure",
+          "artist": "Helin",
+          "points": 4,
+          "country": "GÜNEŞ DİYARI",
+          "entry_id": 31,
+          "country_slug": "gunes-diyari",
+          "running_order": 7
+        },
+        {
+          "song": "work",
+          "artist": "no na",
+          "points": 2,
+          "country": "VERDE VERANO",
+          "entry_id": 29,
+          "country_slug": "verde-verano",
+          "running_order": 5
+        },
+        {
+          "song": "По, По, По",
+          "artist": "Galena & Azis",
+          "points": 1,
+          "country": "UZANMIŞIM KUMSALA",
+          "entry_id": 32,
+          "country_slug": "uzanmisim-kumsala",
+          "running_order": 8
+        }
+      ],
+      "ballot_id": 260,
+      "voter_slug": "caburya",
+      "submitted_at": "2026-11-27T10:33:15.587298+00:00",
+      "voter_country": "CABURYA",
+      "voter_running_order": 3
+    },
+    {
+      "votes": [
+        {
+          "song": "1996 Expectations",
+          "artist": "Madeline Goldstein",
+          "points": 12,
+          "country": "ROLIPEA",
+          "entry_id": 26,
+          "country_slug": "rolipea",
+          "running_order": 2
+        },
+        {
+          "song": "Pressure",
+          "artist": "Helin",
+          "points": 10,
+          "country": "GÜNEŞ DİYARI",
+          "entry_id": 31,
+          "country_slug": "gunes-diyari",
+          "running_order": 7
+        },
+        {
+          "song": "Love Triangle",
+          "artist": "Angèle feat. Caroline Polachek & SebastiAn",
+          "points": 8,
+          "country": "SUPERLAND",
+          "entry_id": 30,
+          "country_slug": "superland",
+          "running_order": 6
+        },
+        {
+          "song": "По, По, По",
+          "artist": "Galena & Azis",
+          "points": 6,
+          "country": "UZANMIŞIM KUMSALA",
+          "entry_id": 32,
+          "country_slug": "uzanmisim-kumsala",
+          "running_order": 8
+        },
+        {
+          "song": "mejores momentos",
+          "artist": "Belén Aguilera",
+          "points": 4,
+          "country": "CABURYA",
+          "entry_id": 27,
+          "country_slug": "caburya",
+          "running_order": 3
+        },
+        {
+          "song": "work",
+          "artist": "no na",
+          "points": 2,
+          "country": "VERDE VERANO",
+          "entry_id": 29,
+          "country_slug": "verde-verano",
+          "running_order": 5
+        },
+        {
+          "song": "Moranaluem",
+          "artist": "LADANIVA",
+          "points": 1,
+          "country": "KIRMIZI",
+          "entry_id": 25,
+          "country_slug": "kirmizi",
+          "running_order": 1
+        }
+      ],
+      "ballot_id": 279,
+      "voter_slug": "stjohn",
+      "submitted_at": "2026-11-27T18:44:51.922527+00:00",
+      "voter_country": "STJOHN",
+      "voter_running_order": 4
+    },
+    {
+      "votes": [
+        {
+          "song": "Soul Mantra",
+          "artist": "Magnet Brain",
+          "points": 12,
+          "country": "STJOHN",
+          "entry_id": 28,
+          "country_slug": "stjohn",
+          "running_order": 4
+        },
+        {
+          "song": "1996 Expectations",
+          "artist": "Madeline Goldstein",
+          "points": 10,
+          "country": "ROLIPEA",
+          "entry_id": 26,
+          "country_slug": "rolipea",
+          "running_order": 2
+        },
+        {
+          "song": "mejores momentos",
+          "artist": "Belén Aguilera",
+          "points": 8,
+          "country": "CABURYA",
+          "entry_id": 27,
+          "country_slug": "caburya",
+          "running_order": 3
+        },
+        {
+          "song": "Moranaluem",
+          "artist": "LADANIVA",
+          "points": 6,
+          "country": "KIRMIZI",
+          "entry_id": 25,
+          "country_slug": "kirmizi",
+          "running_order": 1
+        },
+        {
+          "song": "По, По, По",
+          "artist": "Galena & Azis",
+          "points": 4,
+          "country": "UZANMIŞIM KUMSALA",
+          "entry_id": 32,
+          "country_slug": "uzanmisim-kumsala",
+          "running_order": 8
+        },
+        {
+          "song": "Pressure",
+          "artist": "Helin",
+          "points": 2,
+          "country": "GÜNEŞ DİYARI",
+          "entry_id": 31,
+          "country_slug": "gunes-diyari",
+          "running_order": 7
+        },
+        {
+          "song": "Love Triangle",
+          "artist": "Angèle feat. Caroline Polachek & SebastiAn",
+          "points": 1,
+          "country": "SUPERLAND",
+          "entry_id": 30,
+          "country_slug": "superland",
+          "running_order": 6
+        }
+      ],
+      "ballot_id": 229,
+      "voter_slug": "verde-verano",
+      "submitted_at": "2026-11-25T20:48:08.527459+00:00",
+      "voter_country": "VERDE VERANO",
+      "voter_running_order": 5
+    },
+    {
+      "votes": [
+        {
+          "song": "Soul Mantra",
+          "artist": "Magnet Brain",
+          "points": 12,
+          "country": "STJOHN",
+          "entry_id": 28,
+          "country_slug": "stjohn",
+          "running_order": 4
+        },
+        {
+          "song": "mejores momentos",
+          "artist": "Belén Aguilera",
+          "points": 10,
+          "country": "CABURYA",
+          "entry_id": 27,
+          "country_slug": "caburya",
+          "running_order": 3
+        },
+        {
+          "song": "1996 Expectations",
+          "artist": "Madeline Goldstein",
+          "points": 8,
+          "country": "ROLIPEA",
+          "entry_id": 26,
+          "country_slug": "rolipea",
+          "running_order": 2
+        },
+        {
+          "song": "Moranaluem",
+          "artist": "LADANIVA",
+          "points": 6,
+          "country": "KIRMIZI",
+          "entry_id": 25,
+          "country_slug": "kirmizi",
+          "running_order": 1
+        },
+        {
+          "song": "Pressure",
+          "artist": "Helin",
+          "points": 4,
+          "country": "GÜNEŞ DİYARI",
+          "entry_id": 31,
+          "country_slug": "gunes-diyari",
+          "running_order": 7
+        },
+        {
+          "song": "work",
+          "artist": "no na",
+          "points": 2,
+          "country": "VERDE VERANO",
+          "entry_id": 29,
+          "country_slug": "verde-verano",
+          "running_order": 5
+        },
+        {
+          "song": "По, По, По",
+          "artist": "Galena & Azis",
+          "points": 1,
+          "country": "UZANMIŞIM KUMSALA",
+          "entry_id": 32,
+          "country_slug": "uzanmisim-kumsala",
+          "running_order": 8
+        }
+      ],
+      "ballot_id": 267,
+      "voter_slug": "superland",
+      "submitted_at": "2026-11-27T17:20:53.451726+00:00",
+      "voter_country": "SUPERLAND",
+      "voter_running_order": 6
+    },
+    {
+      "votes": [
+        {
+          "song": "Soul Mantra",
+          "artist": "Magnet Brain",
+          "points": 12,
+          "country": "STJOHN",
+          "entry_id": 28,
+          "country_slug": "stjohn",
+          "running_order": 4
+        },
+        {
+          "song": "1996 Expectations",
+          "artist": "Madeline Goldstein",
+          "points": 10,
+          "country": "ROLIPEA",
+          "entry_id": 26,
+          "country_slug": "rolipea",
+          "running_order": 2
+        },
+        {
+          "song": "Love Triangle",
+          "artist": "Angèle feat. Caroline Polachek & SebastiAn",
+          "points": 8,
+          "country": "SUPERLAND",
+          "entry_id": 30,
+          "country_slug": "superland",
+          "running_order": 6
+        },
+        {
+          "song": "mejores momentos",
+          "artist": "Belén Aguilera",
+          "points": 6,
+          "country": "CABURYA",
+          "entry_id": 27,
+          "country_slug": "caburya",
+          "running_order": 3
+        },
+        {
+          "song": "work",
+          "artist": "no na",
+          "points": 4,
+          "country": "VERDE VERANO",
+          "entry_id": 29,
+          "country_slug": "verde-verano",
+          "running_order": 5
+        },
+        {
+          "song": "По, По, По",
+          "artist": "Galena & Azis",
+          "points": 2,
+          "country": "UZANMIŞIM KUMSALA",
+          "entry_id": 32,
+          "country_slug": "uzanmisim-kumsala",
+          "running_order": 8
+        },
+        {
+          "song": "Moranaluem",
+          "artist": "LADANIVA",
+          "points": 1,
+          "country": "KIRMIZI",
+          "entry_id": 25,
+          "country_slug": "kirmizi",
+          "running_order": 1
+        }
+      ],
+      "ballot_id": 212,
+      "voter_slug": "gunes-diyari",
+      "submitted_at": "2026-11-16T10:23:13.670869+00:00",
+      "voter_country": "GÜNEŞ DİYARI",
+      "voter_running_order": 7
+    },
+    {
+      "votes": [
+        {
+          "song": "work",
+          "artist": "no na",
+          "points": 12,
+          "country": "VERDE VERANO",
+          "entry_id": 29,
+          "country_slug": "verde-verano",
+          "running_order": 5
+        },
+        {
+          "song": "1996 Expectations",
+          "artist": "Madeline Goldstein",
+          "points": 10,
+          "country": "ROLIPEA",
+          "entry_id": 26,
+          "country_slug": "rolipea",
+          "running_order": 2
+        },
+        {
+          "song": "Pressure",
+          "artist": "Helin",
+          "points": 8,
+          "country": "GÜNEŞ DİYARI",
+          "entry_id": 31,
+          "country_slug": "gunes-diyari",
+          "running_order": 7
+        },
+        {
+          "song": "mejores momentos",
+          "artist": "Belén Aguilera",
+          "points": 6,
+          "country": "CABURYA",
+          "entry_id": 27,
+          "country_slug": "caburya",
+          "running_order": 3
+        },
+        {
+          "song": "Soul Mantra",
+          "artist": "Magnet Brain",
+          "points": 4,
+          "country": "STJOHN",
+          "entry_id": 28,
+          "country_slug": "stjohn",
+          "running_order": 4
+        },
+        {
+          "song": "Love Triangle",
+          "artist": "Angèle feat. Caroline Polachek & SebastiAn",
+          "points": 2,
+          "country": "SUPERLAND",
+          "entry_id": 30,
+          "country_slug": "superland",
+          "running_order": 6
+        },
+        {
+          "song": "Moranaluem",
+          "artist": "LADANIVA",
+          "points": 1,
+          "country": "KIRMIZI",
+          "entry_id": 25,
+          "country_slug": "kirmizi",
+          "running_order": 1
+        }
+      ],
+      "ballot_id": 245,
+      "voter_slug": "uzanmisim-kumsala",
+      "submitted_at": "2026-11-26T14:53:06.468329+00:00",
+      "voter_country": "UZANMIŞIM KUMSALA",
+      "voter_running_order": 8
+    }
+  ],
+  "revealed": true,
+  "scoreboard": [
+    {
+      "song": "Soul Mantra",
+      "artist": "Magnet Brain",
+      "country": "STJOHN",
+      "entry_id": 28,
+      "image_url": "https://i.ytimg.com/vi/VGHgx8irDc4/hqdefault.jpg",
+      "country_slug": "stjohn",
+      "total_points": 70,
+      "running_order": 4,
+      "top_points_count": 4
+    },
+    {
+      "song": "1996 Expectations",
+      "artist": "Madeline Goldstein",
+      "country": "ROLIPEA",
+      "entry_id": 26,
+      "image_url": "https://i.ytimg.com/vi/1jzJJpUSyCc/hqdefault.jpg",
+      "country_slug": "rolipea",
+      "total_points": 68,
+      "running_order": 2,
+      "top_points_count": 1
+    },
+    {
+      "song": "mejores momentos",
+      "artist": "Belén Aguilera",
+      "country": "CABURYA",
+      "entry_id": 27,
+      "image_url": "https://i.ytimg.com/vi/32H4cvpKmbw/hqdefault.jpg",
+      "country_slug": "caburya",
+      "total_points": 44,
+      "running_order": 3,
+      "top_points_count": 0
+    },
+    {
+      "song": "Love Triangle",
+      "artist": "Angèle feat. Caroline Polachek & SebastiAn",
+      "country": "SUPERLAND",
+      "entry_id": 30,
+      "image_url": "https://i.ytimg.com/vi/i2GomgPnts4/hqdefault.jpg",
+      "country_slug": "superland",
+      "total_points": 43,
+      "running_order": 6,
+      "top_points_count": 1
+    },
+    {
+      "song": "Pressure",
+      "artist": "Helin",
+      "country": "GÜNEŞ DİYARI",
+      "entry_id": 31,
+      "image_url": "https://i.ytimg.com/vi/0FK8S9Pmomw/hqdefault.jpg",
+      "country_slug": "gunes-diyari",
+      "total_points": 41,
+      "running_order": 7,
+      "top_points_count": 1
+    },
+    {
+      "song": "work",
+      "artist": "no na",
+      "country": "VERDE VERANO",
+      "entry_id": 29,
+      "image_url": "https://i.ytimg.com/vi/pTE4QhUoUu4/hqdefault.jpg",
+      "country_slug": "verde-verano",
+      "total_points": 34,
+      "running_order": 5,
+      "top_points_count": 1
+    },
+    {
+      "song": "Moranaluem",
+      "artist": "LADANIVA",
+      "country": "KIRMIZI",
+      "entry_id": 25,
+      "image_url": "https://i.ytimg.com/vi/xLar9vEOyYM/hqdefault.jpg",
+      "country_slug": "kirmizi",
+      "total_points": 27,
+      "running_order": 1,
+      "top_points_count": 0
+    },
+    {
+      "song": "По, По, По",
+      "artist": "Galena & Azis",
+      "country": "UZANMIŞIM KUMSALA",
+      "entry_id": 32,
+      "image_url": "https://i.ytimg.com/vi/muYNgsAi1ME/hqdefault.jpg",
+      "country_slug": "uzanmisim-kumsala",
+      "total_points": 17,
+      "running_order": 8,
+      "top_points_count": 0
+    }
+  ],
+  "top_points": 12,
+  "delegations": 8,
+  "voting_open": false,
+  "voting_scheme": {
+    "name": "12-10-8-6-4-2-1",
+    "points": [
+      {
+        "rank": 1,
+        "points": 12
+      },
+      {
+        "rank": 2,
+        "points": 10
+      },
+      {
+        "rank": 3,
+        "points": 8
+      },
+      {
+        "rank": 4,
+        "points": 6
+      },
+      {
+        "rank": 5,
+        "points": 4
+      },
+      {
+        "rank": 6,
+        "points": 2
+      },
+      {
+        "rank": 7,
+        "points": 1
+      }
+    ],
+    "max_rank": 7,
+    "self_vote_allowed": false
+  },
+  "edition_number": 156,
+  "voting_closes_at": "2026-11-29T10:49:00+00:00",
+  "submitted_delegations": 8
+}
