@@ -114,6 +114,7 @@
       vote.textContent='VOTING ROOM →';
     } else {
       vote.hidden=true;
+      if(ed.edition_number===156 && ed.results_revealed){vote.hidden=false;vote.href='../../results-reveal.html';vote.textContent='WATCH THE REVEAL →';}
     }
     results.textContent=ed.results_revealed ? 'RESULTS HUB →' : 'RESULTS STATUS →';
 
@@ -322,6 +323,7 @@
 
     const voteGhost=el('hub-results-vote');
     voteGhost.hidden=!(ed.is_current && ed.voting_open);
+    if(ed.edition_number===156 && ed.results_revealed){voteGhost.hidden=false;voteGhost.href='../../results-reveal.html';voteGhost.textContent='WATCH THE REVEAL →';}
   }
 
   function setupPlayer(data) {
