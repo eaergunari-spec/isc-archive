@@ -133,3 +133,15 @@
   .gala .gala-star-motion .gala-emblem{transform:scale(1.12);opacity:1;filter:brightness(1.08) drop-shadow(0 0 13px #f3ca8370)}
   .gala .star-ring,.gala .star-sparks{display:none}
 }
+
+/* ISC 157 · snowfall, homepage only. Lightweight compositor animations. */
+.home .isc157-snow{position:fixed;inset:0;z-index:3;overflow:hidden;pointer-events:none;user-select:none;contain:strict}
+.home .snowflake{position:absolute;top:-10px;left:var(--x);width:var(--size);height:var(--size);border-radius:50%;background:#fff8ec;opacity:var(--alpha);box-shadow:0 0 5px #fff4d250;animation:isc157-snowfall var(--duration) linear var(--delay) infinite;will-change:transform}
+.home .snowflake-near{background:#fffaf0;box-shadow:0 0 7px #fff4d26b;filter:blur(.6px)}
+@keyframes isc157-snowfall{0%{transform:translate3d(0,-12px,0)}25%{transform:translate3d(calc(var(--drift)*.35 + 12px),25vh,0)}50%{transform:translate3d(calc(var(--drift)*.5 - 7px),50vh,0)}75%{transform:translate3d(calc(var(--drift)*.75 + 10px),75vh,0)}100%{transform:translate3d(var(--drift),calc(100vh + 22px),0)}}
+.home .isc157-snow.is-paused{visibility:hidden}
+.home .isc157-snow.is-paused .snowflake,.home .isc157-snow.is-inactive .snowflake{animation-play-state:paused}
+.home .snow-toggle{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #e8c78b75;background:transparent;color:#ffe6b4;font:700 10px var(--sans);letter-spacing:.10em;cursor:pointer;white-space:nowrap;min-height:32px}
+.home .snow-toggle:hover{background:#efcc9020;border-color:#efcc90}.home .snow-toggle:focus-visible{outline:2px solid #ffdc93;outline-offset:3px}.home .snow-toggle[aria-pressed=false]{color:#e7cdb8;border-color:#e8c78b45}
+@media(max-width:650px){.home .snowflake:nth-child(n+31){display:none}.home .ribbon .wrap{column-gap:10px;row-gap:8px}.home .snow-toggle{min-height:36px}}
+@media(prefers-reduced-motion:reduce){.home .isc157-snow,.home .snow-toggle{display:none!important}.home .snowflake{animation:none!important}}
