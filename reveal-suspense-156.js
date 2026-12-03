@@ -1,170 +1,176 @@
-/* ISC 156 — Behind the Scoreboard.
-   Original instrumental score generated locally by Web Audio. No external media,
-   licensed recordings or autoplay bypass. Music loops independently of reveal. */
+/* ISC GRAND FINAL — THE DECISION
+ Original composition and adaptive broadcast cues.
+ Real acoustic instrument samples: VSCO 2 Community Edition, CC0.
+ No paid service, external runtime dependency, or copyrighted song recording. */
 (()=>{
 "use strict";
 const AC=window.AudioContext||window.webkitAudioContext;
 const Offline=window.OfflineAudioContext||window.webkitOfflineAudioContext;
 const button=document.getElementById("reveal-sound"),label=document.getElementById("reveal-sound-label");
 if(!button||!label)return;
-if(!AC||!Offline){button.disabled=true;label.textContent="SES DESTEKLENMİYOR";return;}
-let wanted=true;
-try{wanted=sessionStorage.getItem("isc156Sound")!=="off"}catch(_){}
-let ctx,master,bed,cues,source,renderPromise,starting=false,ready=false,finished=false;
-const bpm=104,beat=60/bpm,bars=8,length=bars*4*beat;
-const hz=m=>440*Math.pow(2,(m-69)/12);
-function display(){
- const on=!!(wanted&&source&&ctx&&ctx.state==="running");
+if(!AC||!Offline){button.disabled=true;label.textContent="SES DESTEKLENMİYOR";return}
+const names=["cello-a","cello-b","viola","violin","tremolo","horn","timpani","bass-drum","cymbal","snare"];
+const roots={"cello-a":38,"cello-b":38,viola:50,violin:69,tremolo:62,horn:38};
+const url=n=>new URL("assets/reveal-orchestra/"+n+".wav",document.baseURI);
+let wanted=true;try{wanted=sessionStorage.getItem("isc156Sound")!=="off"}catch(_){}
+let ctx,master,bed,cue,source,preparePromise,startPromise,loaded={},finished=false,loading=false,failed=false,active=[];
+let currentPhase="idle",suspendedReveal=false;
+const bpm=108,beat=60/bpm,bar=beat*4,bars=16,length=bars*bar;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const key=n=>Math.pow(2,n/12);
+function update(){
+ const on=!!(wanted&&source&&ctx?.state==="running");
  button.setAttribute("aria-pressed",String(on));
- label.textContent=on?"MÜZİK AÇIK":starting&&wanted?"YÜKLENİYOR…":"SESİ AÇ";
+ label.textContent=on?"MÜZİK AÇIK":loading&&wanted?"MÜZİK YÜKLENİYOR…":failed?"TEKRAR DENE":"SESİ AÇ";
 }
 function init(){
  if(ctx)return;
- ctx=new AC();master=ctx.createGain();bed=ctx.createGain();cues=ctx.createGain();
- const comp=ctx.createDynamicsCompressor();
- comp.threshold.value=-20;comp.knee.value=20;comp.ratio.value=3;comp.attack.value=.012;comp.release.value=.22;
- master.gain.value=wanted?.84:0;bed.gain.value=.82;cues.gain.value=.8;
- bed.connect(master);cues.connect(master);master.connect(comp);comp.connect(ctx.destination);
- ctx.addEventListener("statechange",display);
+ ctx=new AC();master=ctx.createGain();bed=ctx.createGain();cue=ctx.createGain();
+ const limiter=ctx.createDynamicsCompressor();
+ limiter.threshold.value=-10;limiter.knee.value=12;limiter.ratio.value=5;limiter.attack.value=.008;limiter.release.value=.19;
+ master.gain.value=wanted?.82:0;bed.gain.value=.72;cue.gain.value=.78;
+ bed.connect(master);cue.connect(master);master.connect(limiter);limiter.connect(ctx.destination);
+ ctx.addEventListener("statechange",update);
 }
-function tone(c,out,n,t,d,amp,type="triangle",cut=1600,attack=.018,pan=0,detune=0){
- if(t+d>length&&c!==ctx)d=length-t-.004;
- if(d<=.03)return;
- const o=c.createOscillator(),g=c.createGain(),f=c.createBiquadFilter();
- o.type=type;o.frequency.value=hz(n);o.detune.value=detune;f.type="lowpass";f.frequency.value=cut;f.Q.value=.3;
- g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,amp),t+Math.min(attack,d*.34));g.gain.exponentialRampToValueAtTime(.0001,t+d);
- o.connect(f);f.connect(g);
- if(c.createStereoPanner&&pan){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(out)}else g.connect(out);
- o.start(t);o.stop(t+d+.005);
+function decode(data){return new Promise((res,rej)=>{ctx.decodeAudioData(data,res,rej)})}
+function inspect(buf){
+ let peak=0,first=0;const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)peak=Math.max(peak,Math.abs(d[i]));
+ const threshold=peak*.015;while(first<Math.min(d.length-1,buf.sampleRate*.7)&&Math.abs(d[first])<threshold)first++;
+ return {buf,offset:Math.max(0,(first-buf.sampleRate*.012)/buf.sampleRate),normal:clamp(.66/Math.max(.025,peak),.65,6)};
 }
-function drum(c,out,t,amp,freq=76,d=.34){
- const o=c.createOscillator(),g=c.createGain();o.type="sine";
- o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(36,t+d*.7);
- g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);
- o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.01);
+async function load(){
+ const r=await Promise.all(names.map(async n=>{
+   const res=await fetch(url(n),{cache:"force-cache"});if(!res.ok)throw Error(n+" sample unavailable");
+   return [n,inspect(await decode(await res.arrayBuffer()))];
+ }));
+ loaded=Object.fromEntries(r);
 }
-function noise(c,out,buffer,t,d,amp,cut,pan=0){
- if(t+d>length&&c!==ctx)d=length-t-.004;
- if(d<=.025)return;
- const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();n.buffer=buffer;
- f.type="highpass";f.frequency.value=cut;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+d);
- n.connect(f);f.connect(g);if(c.createStereoPanner&&pan){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(out)}else g.connect(out);
- n.start(t,0,d);n.stop(t+d+.005);
+function sample(c,out,note,name,t,d,amp,pan=0,attack=.012,release=.12,rateShift=0,reverse=false){
+ const a=loaded[name];if(!a)return null;
+ const s=c.createBufferSource(),g=c.createGain();s.buffer=a.buf;
+ const rate=roots[name]===undefined?key(rateShift):key(note-roots[name]+rateShift);s.playbackRate.value=rate;
+ const available=(a.buf.duration-a.offset)/rate;d=Math.min(d,available-.006);
+ if(d<.028)return null;
+ const vol=Math.max(.00011,amp*a.normal),end=t+d,att=Math.min(attack,d*.27),rel=Math.min(release,d*.46);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+att);
+ if(end-rel>t+att)g.gain.setValueAtTime(vol,end-rel);
+ g.gain.exponentialRampToValueAtTime(.0001,end);
+ s.connect(g);if(c.createStereoPanner&&pan){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(out)}else g.connect(out);
+ s.start(t,a.offset);s.stop(end+.005);
+ return {s,g};
 }
-async function renderScore(){
- const rate=32000,c=new Offline(2,Math.ceil(rate*length),rate);
- const sum=c.createGain(),dry=c.createGain(),wet=c.createGain(),verb=c.createConvolver();
- sum.gain.value=.86;dry.gain.value=.83;wet.gain.value=.23;sum.connect(dry);dry.connect(c.destination);sum.connect(verb);verb.connect(wet);wet.connect(c.destination);
- let seed=156;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
- const impulse=c.createBuffer(2,rate*2,rate);for(let k=0;k<2;k++){let d=impulse.getChannelData(k);for(let i=0;i<d.length;i++)d[i]=(rnd()*2-1)*Math.pow(1-i/d.length,3.8)*.25;}verb.buffer=impulse;
- const noiseBuf=c.createBuffer(1,rate,rate),nd=noiseBuf.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=rnd()*2-1;
- function strings(n,t,d,amp,pan,cut=1300,attack=.16){
-   d=Math.min(d,length-t-.015);if(d<.06)return;
-   const bus=c.createGain(),lp=c.createBiquadFilter(),bp=c.createBiquadFilter(),vib=c.createOscillator(),vg=c.createGain(),p=c.createStereoPanner?c.createStereoPanner():null;
-   lp.type="lowpass";lp.frequency.setValueAtTime(cut*.58,t);lp.frequency.linearRampToValueAtTime(cut,t+d*.62);lp.Q.value=.65;
-   bp.type="peaking";bp.frequency.value=780;bp.Q.value=.8;bp.gain.value=3;
-   bus.gain.setValueAtTime(.0001,t);bus.gain.exponentialRampToValueAtTime(amp,t+Math.min(attack,d*.25));bus.gain.setValueAtTime(amp,t+d*.63);bus.gain.exponentialRampToValueAtTime(.0001,t+d);
-   vib.frequency.value=5.1+rnd()*.9;vg.gain.value=7;vib.connect(vg);
-   for(const det of [-9,0,8]){const o=c.createOscillator(),g=c.createGain();o.type="sawtooth";o.frequency.value=hz(n);o.detune.value=det;g.gain.value=det===0?.42:.27;vg.connect(o.detune);o.connect(g);g.connect(lp);o.start(t);o.stop(t+d+.008);}
-   vib.start(t);vib.stop(t+d+.008);lp.connect(bp);bp.connect(bus);if(p){p.pan.value=pan;bus.connect(p);p.connect(sum)}else bus.connect(sum);
+function sub(c,out,n,t,d,amp){
+ const o=c.createOscillator(),g=c.createGain();o.frequency.value=440*key(n-69);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.035);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(out);o.start(t);o.stop(t+d+.01);
+}
+function makeImpulse(c){
+ const ir=c.createBuffer(2,Math.ceil(c.sampleRate*1.6),c.sampleRate);let seed=156;
+ for(let k=0;k<2;k++){const d=ir.getChannelData(k);for(let i=0;i<d.length;i++){seed=(seed*1664525+1013904223)>>>0;d[i]=(seed/2147483648-1)*Math.pow(1-i/d.length,3.8)}}
+ return ir;
+}
+async function render(){
+ const rate=24000,c=new Offline(2,Math.ceil(rate*length),rate);
+ const mix=c.createGain(),dry=c.createGain(),wet=c.createGain(),reverb=c.createConvolver();
+ dry.gain.value=.9;wet.gain.value=.22;reverb.buffer=makeImpulse(c);mix.connect(dry);dry.connect(c.destination);mix.connect(reverb);reverb.connect(wet);wet.connect(c.destination);
+ const play=(n,name,t,d,amp,p=0,a=.012,r=.12,shift=0)=>sample(c,mix,n,name,t,Math.min(d,length-t-.009),amp,p,a,r,shift);
+ // A memorable four-note identity and an unresolved dominant return.
+ const harmony=[[38,45,50,53],[34,41,46,50],[36,43,48,52],[33,40,45,49],[38,45,50,53],[34,41,46,50],[43,50,55,58],[33,40,45,49]];
+ const motif=[62,65,64,69,67,65,64,61];
+ for(let b=0;b<bars;b++){
+  const t=b*bar,ch=harmony[b%8],build=b>=8?1.12:1;
+  // Low orchestral heartbeat, recorded gran cassa and timpani.
+  for(const [pos,g] of [[0,.16],[1.5,.075],[2,.12],[3.5,.075]]){
+    const q=t+pos*beat;play(0,"bass-drum",q,.77,g,0,.006,.32);sub(c,mix,ch[0]-12,q,.36,.028);
+  }
+  play(0,"timpani",t,1.15,.13*build,-.15,.009,.45);
+  if(b%2)play(0,"timpani",t+3*beat,.65,.10,.18,.008,.32,2);
+  // Two independent low string sections alternate recorded articulations.
+  const low=[ch[0],ch[0],ch[1],ch[0],ch[0],ch[2],ch[1],ch[0]];
+  for(let i=0;i<8;i++){
+   const q=t+i*beat/2,accent=i%4===0?1.25:1;
+   play(low[i],i%2?"cello-b":"cello-a",q,beat*.44,.18*accent*build,-.27,.009,.075);
+   if(i%2===1||b>=8)play(ch[2]+(i%4===3?7:0),"viola",q+.018,beat*.39,.085*build,.32,.009,.075);
+   if(i%4===2)play(0,"snare",q,.18,.032,.37,.004,.08);
+  }
+  // Recorded bowed tremolo and horn provide the suspense's long arc.
+  play(ch[3]+12,"tremolo",t+.02,bar*.96,.105*build,-.48,.28,.36);
+  play(ch[2]+12,"tremolo",t+beat*.43,bar-beat*.48,.055*build,.48,.4,.42);
+  if(b%2===0)play(ch[1],"horn",t+.12,bar*.88,.068,.05,.24,.45);
+  const m=motif[b%8];
+  play(m,"violin",t+beat*1.25,beat*.76,.093*build,.52,.014,.18);
+  play(m-2,"violin",t+beat*2.75,beat*.52,.067,.52,.014,.14);
+  if(b%4===3){for(let i=0;i<4;i++)play(0,"snare",t+beat*(3+i*.25),.12,.035+i*.013,.16,.004,.07);play(0,"cymbal",t+beat*3.5,.28,.035,0,.01,.14);}
  }
- // D pedal with a chromatic upper voice. Never resolve to a bright pop chord.
- const harmony=[[50,53,57,61],[50,53,58,62],[50,52,55,61],[50,53,56,60],[50,53,57,61],[50,53,58,63],[50,54,57,60],[50,52,55,61]];
- for(let bar=0;bar<bars;bar++){
-   const t=bar*4*beat,h=harmony[bar%8],lift=bar%8>=4?1.17:1;
-   // Unbroken low drone, dissonant cellos and distant trembling violins.
-   tone(c,sum,26,t,4*beat-.015,.115,"sine",140,.10);
-   strings(38,t,4*beat-.025,.095,-.25,460,.19);
-   strings(h[1],t,4*beat-.035,.043*lift,.44,960,.35);
-   strings(h[3]+12,t,4*beat-.035,.025*lift,-.55,1900,.43);
-   if(bar%4>=2)strings(h[2]+12,t+beat,3*beat-.04,.020,.46,2100,.50);
-   // Repeating close, urgent low-string figure, with accented semitone strikes.
-   const notes=[38,38,h[0],38,39,38,h[1],38,38,h[0],38,39,38,h[2],38,38];
-   for(let i=0;i<16;i++){
-     const q=t+i*beat/4;
-     if(i%4===0||i===6||i===14){tone(c,sum,38,q,beat*.34,.070,"triangle",440,.012);drum(c,sum,q,.13*(i%4===0?1:.66),i%8===0?79:61,.24);}
-     strings(notes[i],q,beat*.21,(i%4===0?.066:.033)*lift,i%2?.27:-.27,1200,.019);
-     if(i%4===2||i%4===3)noise(c,sum,noiseBuf,q,.032,.012,3800,i%2?.5:-.5);
-     if(i%8===4)tone(c,sum,74-(bar%4),q,.28,.025,"sine",2600,.018,.4);
-   }
-   if(bar%2===1){drum(c,sum,t+3*beat,.17,93,.36);noise(c,sum,noiseBuf,t+3*beat,.45,.025,1100);}
-   if(bar%4===3){for(let i=0;i<6;i++)drum(c,sum,t+2.5*beat+i*beat/4,.045+i*.012,87+i*4,.13);}
- }
- const rendered=await c.startRendering();
- // Level normalization plus short ramps for a click-free loop.
- let peak=0;for(let k=0;k<rendered.numberOfChannels;k++){const d=rendered.getChannelData(k);for(let i=0;i<d.length;i++)peak=Math.max(peak,Math.abs(d[i]));}
- const scale=Math.min(2.5,.86/Math.max(.001,peak));for(let k=0;k<rendered.numberOfChannels;k++){const d=rendered.getChannelData(k),n=220;for(let i=0;i<d.length;i++)d[i]*=scale;for(let i=0;i<n;i++){d[i]*=i/n;d[d.length-1-i]*=i/n;}}
- return rendered;
+ const buffer=await c.startRendering();let peak=0;
+ for(let k=0;k<buffer.numberOfChannels;k++){const d=buffer.getChannelData(k);for(let i=0;i<d.length;i++)peak=Math.max(peak,Math.abs(d[i]))}
+ const scale=Math.min(2,.88/Math.max(peak,.001));
+ for(let k=0;k<buffer.numberOfChannels;k++){const d=buffer.getChannelData(k);for(let i=0;i<d.length;i++)d[i]*=scale;const n=160;for(let i=0;i<n;i++){d[i]*=i/n;d[d.length-1-i]*=i/n}}
+ return buffer;
 }
-async function start(){
- if(!wanted||starting)return;
- try{
-   init();starting=true;display();
-   const resume=ctx.resume(); // invoked synchronously from the activation event
-   if(!renderPromise)renderPromise=renderScore().catch(e=>{renderPromise=null;throw e});
-   await resume;const buffer=await renderPromise;
-   if(!source){source=ctx.createBufferSource();source.buffer=buffer;source.loop=true;source.connect(bed);source.start();ready=true}
-   master.gain.setTargetAtTime(wanted?.84:0,ctx.currentTime,.09);
- }catch(e){console.warn("ISC reveal audio:",e)}
- finally{starting=false;display()}
+function prepare(){
+ if(preparePromise)return preparePromise;
+ init();loading=true;failed=false;update();
+ preparePromise=load().then(render).catch(e=>{preparePromise=null;failed=true;throw e}).finally(()=>{loading=false;update()});
+ return preparePromise;
 }
-function setWanted(v){
+function start(){
+ if(!wanted)return Promise.resolve();
+ if(startPromise)return startPromise;
+ try{init();const resume=ctx.resume();startPromise=Promise.all([resume,prepare()]).then(([,buf])=>{
+   if(!source){source=ctx.createBufferSource();source.buffer=buf;source.loop=true;source.connect(bed);source.start()}
+   master.gain.setTargetAtTime(wanted?.82:0,ctx.currentTime,.08);update();
+ }).catch(e=>{failed=true;console.warn("ISC orchestral soundtrack:",e);update()}).finally(()=>{startPromise=null});return startPromise}
+ catch(e){failed=true;update();return Promise.resolve()}
+}
+function setSound(v){
  wanted=v;try{sessionStorage.setItem("isc156Sound",v?"on":"off")}catch(_){}
- if(ctx&&master)master.gain.setTargetAtTime(v?.84:0,ctx.currentTime,.08);
- if(v){if(ctx&&source){ctx.resume().catch(()=>{});display()}else start()}else display();
+ if(ctx&&master)master.gain.setTargetAtTime(v?.82:0,ctx.currentTime,.08);
+ if(v)start();else update();
 }
-button.addEventListener("click",()=>setWanted(!(wanted&&(ready||starting))));
-function unlock(e){if(!wanted||e.target.closest?.("#reveal-sound"))return;if(!source)start();else if(ctx.state!=="running")ctx.resume().catch(()=>{});}
-document.addEventListener("pointerdown",unlock,{passive:true,capture:true});
-document.addEventListener("keydown",unlock,{capture:true});
-document.addEventListener("click",e=>{if(e.target.closest?.("#intro-start,#replay-start")&&wanted){if(!source)start();else ctx.resume().catch(()=>{})}},{capture:true});
-let risers=[];
-function clearRiser(){
+button.addEventListener("click",()=>setSound(!(wanted&&(source||startPromise))));
+document.addEventListener("click",e=>{if(e.target.closest?.("#intro-start,#replay-start")&&wanted)start()},{capture:true});
+function clear(){
  if(!ctx)return;const t=ctx.currentTime;
- for(const r of risers){try{r.g.gain.cancelScheduledValues(t);r.g.gain.setTargetAtTime(.0001,t,.04);r.o.stop(t+.2)}catch(_){}}
- risers=[];
+ for(const v of active){if(!v)continue;try{v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(.0001,t,.025);v.s.stop(t+.12)}catch(_){}}
+ active=[];
 }
-function tension(){
- if(!ctx||!source||!wanted||ctx.state!=="running")return;
- clearRiser();const t=ctx.currentTime+.015,d=4.45;
- bed.gain.cancelScheduledValues(t);bed.gain.setTargetAtTime(.96,t,.65);
- for(const [n,pan] of [[50,-.35],[61,.35],[74,-.5],[75,.5]]){
-   const o=ctx.createOscillator(),g=ctx.createGain(),lp=ctx.createBiquadFilter();
-   o.type="sawtooth";o.frequency.setValueAtTime(hz(n),t);o.frequency.exponentialRampToValueAtTime(hz(n+3),t+d);
-   lp.type="lowpass";lp.frequency.setValueAtTime(380,t);lp.frequency.exponentialRampToValueAtTime(2700,t+d);
-   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.063,t+d*.86);g.gain.exponentialRampToValueAtTime(.0001,t+d);
-   o.connect(lp);lp.connect(g);if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(cues)}else g.connect(cues);
-   o.start(t);o.stop(t+d+.02);risers.push({o,g});
- }
- for(let i=0;i<12;i++){const q=t+4.15*(1-Math.pow(1-i/12,1.65));drum(ctx,cues,q,.09+i*.009,70+i*4,.12);}
+function cuePlay(n,name,t,d,amp,p=0,a=.012,r=.12,shift=0){active.push(sample(ctx,cue,n,name,t,d,amp,p,a,r,shift))}
+function gain(v,tc=.15){if(!ctx)return;const t=ctx.currentTime;bed.gain.cancelScheduledValues(t);bed.gain.setTargetAtTime(v,t,tc)}
+function phase(name){
+ currentPhase=name;if(!ctx||!source||!wanted||ctx.state!=="running")return;
+ clear();const t=ctx.currentTime+.02;
+ if(name==="tension"){
+  gain(.43,.4); // leave space for an explicit four-and-a-half-second crescendo
+  for(let j=0;j<3;j++){const q=t+j*.84;cuePlay(62+j,"tremolo",q,4.48-j*.84,.11+j*.065,j%2?.43:-.43,.5,.15)}
+  cuePlay(49,"horn",t+.25,4.1,.19,.1,1.65,.25);
+  for(let i=0;i<14;i++){const q=t+4.2*(1-Math.pow(1-i/14,1.7));cuePlay(0,"snare",q,.12,.05+i*.012,-.15,.004,.06);if(i%3===0)cuePlay(0,"timpani",q,.35,.11+i*.013,.12,.008,.15)}
+ }else if(name==="twelve"){
+  gain(.19,.045);cuePlay(0,"bass-drum",t,1.1,.39,0,.004,.45);
+  cuePlay(0,"timpani",t,1.4,.34,-.2,.006,.55);cuePlay(0,"cymbal",t+.02,.8,.18,.24,.005,.4);
+  for(const [n,p] of [[38,-.35],[50,.2],[57,-.2],[62,.4]])cuePlay(n,"horn",t+.015,1.22,.18,p,.045,.4);
+  bed.gain.setTargetAtTime(.72,t+1.4,.42);
+ }else if(name==="final"){
+  finished=true;gain(.13,.08);cuePlay(0,"bass-drum",t,1.5,.42,0,.006,.55);cuePlay(0,"cymbal",t,1.2,.23,.25,.005,.5);
+  for(const [n,i] of [[50,0],[57,1],[62,2],[66,3],[69,4],[74,5]]){
+   cuePlay(n,"horn",t+i*.10,3.4-i*.1,.20,(i-2)*.12,.06,.6);
+   cuePlay(n+12,"tremolo",t+.16+i*.07,2.6,.075,(i-2)*.12,.22,.6);
+  }
+  for(let i=0;i<4;i++)cuePlay(0,"timpani",t+i*.22,.55,.18+i*.025,-.18,.007,.3);
+  bed.gain.setTargetAtTime(.36,t+3.6,.8);
+ }else gain(finished?.36:.72,.35);
 }
-function sting(kind){
- if(!ctx||!wanted||!source||ctx.state!=="running")return;
- clearRiser();const t=ctx.currentTime+.02;
- bed.gain.cancelScheduledValues(t);bed.gain.setTargetAtTime(.18,t,.035);
- if(kind==="twelve"){
-   // Impact, not a cheerful notification: sub hit and short dark brass chord.
-   drum(ctx,cues,t,.36,120,.65);tone(ctx,cues,26,t,.8,.19,"sine",220,.012);
-   [38,50,53,57,62].forEach((n,i)=>tone(ctx,cues,n,t+i*.018,1.05,.067,"sawtooth",1100,.022,(i-2)*.17));
-   bed.gain.setTargetAtTime(.82,t+1.02,.38);
- }else if(kind==="final"){
-   finished=true;drum(ctx,cues,t,.34,112,.6);
-   [38,50,57,62,66,69,74].forEach((n,i)=>tone(ctx,cues,n,t+i*.055,2.8,.065,"sawtooth",1400,.08,(i-3)*.11));
-   [62,66,69,74].forEach((n,i)=>tone(ctx,cues,n,t+.6+i*.13,2.2,.045,"triangle",3600,.045));
-   bed.gain.setTargetAtTime(.45,t+3.0,.7);
- }else{bed.gain.setTargetAtTime(finished?.45:.82,t+.65,.35)}
-}
-const overlay=document.getElementById("twelve-overlay"),recipient=document.getElementById("overlay-recipient"),leader=document.getElementById("leader-flash"),winner=document.getElementById("winner-takeover");
-let lastRecipient="",wasLeader=false,wasWinner=false,wasTension=false;const status=document.getElementById("delegation-status");
+const overlay=document.getElementById("twelve-overlay"),recipient=document.getElementById("overlay-recipient"),winner=document.getElementById("winner-takeover"),status=document.getElementById("delegation-status");
+let prevSuspense=false,lastRecipient="",prevWinner=false;
 new MutationObserver(()=>{
- const suspense=!!status&&status.textContent.includes("Ve şimdi");if(suspense&&!wasTension)tension();wasTension=suspense;
- const value=overlay&&!overlay.hidden&&recipient?recipient.textContent.trim():"";
- if(value&&value!=="…"&&value!=="—"&&value!==lastRecipient)sting("twelve");lastRecipient=value;
- if(leader&&!leader.hidden&&!wasLeader)sting("leader");wasLeader=!!leader&&!leader.hidden;
- if(winner&&!winner.hidden&&!wasWinner)sting("final");wasWinner=!!winner&&!winner.hidden;
+ const suspense=!!status&&status.textContent.includes("Ve şimdi");
+ if(suspense&&!prevSuspense&&!suspendedReveal)phase("tension");prevSuspense=suspense;
+ const val=overlay&&!overlay.hidden&&recipient?recipient.textContent.trim():"";
+ if(val&&val!=="…"&&val!=="—"&&val!==lastRecipient&&!suspendedReveal)phase("twelve");lastRecipient=val;
+ const w=!!winner&&!winner.hidden;if(w&&!prevWinner)phase("final");prevWinner=w;
 }).observe(document.getElementById("vote-replay"),{subtree:true,attributes:true,attributeFilter:["hidden"],childList:true,characterData:true});
-display();
-// Browser autoplay policies may prevent playback until the first click.
-// Do not block the reveal or display an artificial playing state.
-if(wanted&&navigator.userActivation?.hasBeenActive)start();
+document.getElementById("replay-pause")?.addEventListener("click",()=>{suspendedReveal=!suspendedReveal;if(suspendedReveal){clear();gain(.45)}else if(prevSuspense&&(!lastRecipient||lastRecipient==="…"))phase("tension");else gain(finished?.36:.72)});
+update();
+// Prefetch audio bytes and render while the visitor is on the intro, without playing.
+// The browser still requires a real user gesture for audible playback.
+if(wanted){try{prepare().catch(()=>{})}catch(_){}}
 })();
