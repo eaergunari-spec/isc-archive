@@ -51,7 +51,7 @@
   transform-origin: center;
   transform: scale(.92);
   opacity: .40;
-  animation: isc157-halo-breath 10s ease-in-out infinite;
+  animation: isc157-halo-breath 10s ease-in-out 2.2s infinite;
 }
 .gala .gala-star-motion .gala-emblem {
   display: block;
@@ -67,7 +67,8 @@
     isc157-star-breath 10s ease-in-out 2.2s infinite;
 }
 .gala .stage-glow {
-  animation: isc157-stage-breath 10s ease-in-out infinite;
+  animation: isc157-stage-breath 10s ease-in-out 2.2s infinite;
+  opacity: .48;
 }
 @keyframes isc157-star-intro {
   from {transform:scale(.82); opacity:.45; filter:brightness(.86) drop-shadow(0 0 4px rgba(245,194,112,.12));}
