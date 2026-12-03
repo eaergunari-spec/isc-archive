@@ -27,78 +27,109 @@
 @media(prefers-reduced-motion:reduce){.gala-emblem,.gala .stage-glow{animation:none!important}}
 
 
-/* ISC 157 · a slow, continuous golden star breathing effect. */
-.gala .gala-star-motion {
-  position: relative;
-  isolation: isolate;
-  display: block;
-  flex: 0 0 auto;
-  width: clamp(136px,17vw,245px);
-  height: clamp(120px,15vw,200px);
-  margin: -8px auto -12px;
-  pointer-events: none;
+
+/* ISC 157 · THE STAR AWAKENS · six-second cinematic opening.
+   Reserved layout box: all moving layers are decorative and transform-only. */
+.gala .gala-star-motion{
+  position:relative;isolation:isolate;display:block;flex:0 0 auto;
+  width:clamp(170px,20vw,290px);height:clamp(145px,16vw,228px);
+  margin:-8px auto -9px;pointer-events:none;overflow:visible;
 }
-.gala .gala-star-motion::before {
-  content: "";
-  position: absolute;
-  inset: -15%;
-  z-index: -1;
-  background: radial-gradient(ellipse at center,
-    rgba(255,231,174,.44) 0%,
-    rgba(245,191,103,.17) 29%,
-    rgba(229,161,69,.055) 49%,
-    transparent 70%);
-  transform-origin: center;
-  transform: scale(.92);
-  opacity: .40;
-  animation: isc157-halo-breath 10s ease-in-out 2.2s infinite;
+.gala .gala-star-motion .gala-emblem{
+  position:relative;z-index:3;display:block;width:100%;height:100%;
+  object-fit:contain;margin:0;transform-origin:50% 50%;
+  transform:scale(1.12);opacity:1;
+  filter:brightness(1.08) drop-shadow(0 0 13px #f3ca8370);
+  animation:isc157-awaken 6.2s cubic-bezier(.35,.05,.22,1) both,
+            isc157-afterglow 12s ease-in-out 6.2s infinite;
 }
-.gala .gala-star-motion .gala-emblem {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  margin: 0;
-  transform-origin: 50% 50%;
-  transform: scale(.95);
-  filter: brightness(1) drop-shadow(0 0 12px rgba(245,194,112,.23));
-  animation:
-    isc157-star-intro 2.2s cubic-bezier(.22,.65,.32,1) both,
-    isc157-star-breath 10s ease-in-out 2.2s infinite;
+.gala .star-halo,.gala .star-rays,.gala .star-ring,.gala .star-sparks{
+  position:absolute;display:block;pointer-events:none;left:50%;top:50%;
+  transform-origin:center;transform:translate(-50%,-50%);
 }
-.gala .stage-glow {
-  animation: isc157-stage-breath 10s ease-in-out 2.2s infinite;
-  opacity: .48;
+.gala .star-halo{
+  width:150%;aspect-ratio:1;z-index:-1;border-radius:50%;
+  background:radial-gradient(circle,#fff3ca88 0%,#ffcd7760 10%,#f6bf6937 22%,#edb75e15 38%,transparent 68%);
+  opacity:.48;transform:translate(-50%,-50%) scale(1);
+  animation:isc157-halo-open 6.2s ease-in-out both,isc157-halo-rest 12s ease-in-out 6.2s infinite;
 }
-@keyframes isc157-star-intro {
-  from {transform:scale(.82); opacity:.45; filter:brightness(.86) drop-shadow(0 0 4px rgba(245,194,112,.12));}
-  to {transform:scale(.95); opacity:1; filter:brightness(1) drop-shadow(0 0 12px rgba(245,194,112,.23));}
+.gala .star-rays{
+  width:155%;aspect-ratio:1;z-index:0;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,#ffe7b800 0deg,#ffe7b83a 1deg,#ffe7b800 2deg,#ffe7b800 22.5deg);
+  -webkit-mask-image:radial-gradient(circle,transparent 8%,#000 24%,#000 33%,transparent 68%);
+  mask-image:radial-gradient(circle,transparent 8%,#000 24%,#000 33%,transparent 68%);
+  opacity:.17;transform:translate(-50%,-50%) rotate(0deg) scale(1);
+  animation:isc157-rays-open 6.2s ease-in-out both;
 }
-@keyframes isc157-star-breath {
-  0%,100% {transform:scale(.95); opacity:1; filter:brightness(1) drop-shadow(0 0 12px rgba(245,194,112,.23));}
-  50% {transform:scale(1.09); opacity:1; filter:brightness(1.17) drop-shadow(0 0 27px rgba(255,212,139,.52));}
+.gala .star-ring{
+  width:72%;aspect-ratio:1;border-radius:50%;z-index:1;
+  border:1px solid #ffdb9d99;box-shadow:0 0 14px #fbc4724a,inset 0 0 12px #fbc47229;
+  opacity:0;transform:translate(-50%,-50%) scale(.1);
+  animation:isc157-ring-wave 3.1s cubic-bezier(.18,.55,.28,1) 1.7s both;
 }
-@keyframes isc157-halo-breath {
-  0%,100% {transform:scale(.92); opacity:.40;}
-  50% {transform:scale(1.12); opacity:.84;}
+.gala .star-ring.second{
+  animation-delay:2.45s;border-color:#fff1c48a;
 }
-@keyframes isc157-stage-breath {
-  0%,100% {opacity:.48;}
-  50% {opacity:.92;}
+.gala .star-sparks{width:116%;height:118%;z-index:4;opacity:0;
+  animation:isc157-sparks-open 6.2s ease-in-out both;}
+.gala .star-sparks i{
+  position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);
+  border-radius:50%;background:#fff1c9;box-shadow:0 0 7px 2px #ffd89899,0 0 18px 4px #ffcc7540;
+  transform:translate(-50%,-50%);opacity:var(--o);
 }
-@media(max-width:650px) {
-  .gala .gala-star-motion {
-    width:clamp(132px,41vw,205px);
-    height:clamp(120px,36vw,179px);
-    margin:-4px auto -6px;
-  }
+.gala .stage-glow{
+  background:radial-gradient(ellipse at 50% 24%,#ffdf9a26 0%,#f1bc6520 14%,transparent 52%);
+  opacity:.44;animation:isc157-stage-open 6.2s ease-in-out both,isc157-stage-rest 12s ease-in-out 6.2s infinite;
 }
-@media(prefers-reduced-motion:reduce) {
-  .gala .gala-star-motion::before,
-  .gala .gala-star-motion .gala-emblem,
-  .gala .stage-glow {
-    animation:none!important;
-    transform:none;
-  }
-  .gala .gala-star-motion .gala-emblem {opacity:1;filter:brightness(1) drop-shadow(0 0 12px rgba(245,194,112,.23));}
+@keyframes isc157-awaken{
+  0%{transform:scale(.20);opacity:.24;filter:brightness(.8) drop-shadow(0 0 2px #ffce7970)}
+  16%{transform:scale(.35);opacity:.65;filter:brightness(1.05) drop-shadow(0 0 8px #ffce7970)}
+  43%{transform:scale(.82);opacity:.96;filter:brightness(1.15) drop-shadow(0 0 18px #ffce7999)}
+  72%{transform:scale(1.34);opacity:1;filter:brightness(1.48) drop-shadow(0 0 30px #ffe2a3c0)}
+  85%{transform:scale(1.23);opacity:1;filter:brightness(1.22) drop-shadow(0 0 23px #ffda8fa0)}
+  100%{transform:scale(1.12);opacity:1;filter:brightness(1.08) drop-shadow(0 0 13px #f3ca8370)}
+}
+@keyframes isc157-afterglow{
+  0%,100%{transform:scale(1.12);filter:brightness(1.08) drop-shadow(0 0 13px #f3ca8370)}
+  50%{transform:scale(1.20);filter:brightness(1.19) drop-shadow(0 0 23px #ffd48c99)}
+}
+@keyframes isc157-halo-open{
+  0%{transform:translate(-50%,-50%) scale(.16);opacity:.14}
+  30%{transform:translate(-50%,-50%) scale(.57);opacity:.38}
+  72%{transform:translate(-50%,-50%) scale(1.34);opacity:.97}
+  100%{transform:translate(-50%,-50%) scale(1);opacity:.48}
+}
+@keyframes isc157-halo-rest{
+  0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.48}
+  50%{transform:translate(-50%,-50%) scale(1.13);opacity:.70}
+}
+@keyframes isc157-rays-open{
+  0%{transform:translate(-50%,-50%) rotate(-18deg) scale(.2);opacity:0}
+  35%{transform:translate(-50%,-50%) rotate(-10deg) scale(.68);opacity:.3}
+  73%{transform:translate(-50%,-50%) rotate(0deg) scale(1.25);opacity:.78}
+  100%{transform:translate(-50%,-50%) rotate(0deg) scale(1);opacity:.17}
+}
+@keyframes isc157-ring-wave{
+  0%{transform:translate(-50%,-50%) scale(.15);opacity:0}
+  18%{opacity:.55}
+  100%{transform:translate(-50%,-50%) scale(1.95);opacity:0}
+}
+@keyframes isc157-sparks-open{
+  0%,22%{opacity:0;transform:translate(-50%,-50%) scale(.42)}
+  68%{opacity:.9;transform:translate(-50%,-50%) scale(1)}
+  86%{opacity:.5;transform:translate(-50%,-50%) scale(1.09)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.15)}
+}
+@keyframes isc157-stage-open{
+  0%{opacity:.14}35%{opacity:.38}72%{opacity:1}100%{opacity:.44}
+}
+@keyframes isc157-stage-rest{0%,100%{opacity:.44}50%{opacity:.71}}
+@media(max-width:650px){
+  .gala .gala-star-motion{width:clamp(160px,47vw,230px);height:clamp(145px,41vw,195px);margin:-5px auto -5px}
+  .gala .star-halo,.gala .star-rays{width:135%}
+}
+@media(prefers-reduced-motion:reduce){
+  .gala .gala-star-motion .gala-emblem,.gala .star-halo,.gala .star-rays,.gala .star-ring,.gala .star-sparks,.gala .stage-glow{animation:none!important}
+  .gala .gala-star-motion .gala-emblem{transform:scale(1.12);opacity:1;filter:brightness(1.08) drop-shadow(0 0 13px #f3ca8370)}
+  .gala .star-ring,.gala .star-sparks{display:none}
 }
