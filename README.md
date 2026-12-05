@@ -2,14 +2,16 @@
 
 Official archive, edition hub and participation platform for the International Song Contest.
 
-Current edition: **ISC 156 — LET THE LIGHT IN** (Host Nation: STJOHN)
+Current edition: **ISC 157 — THE SEASON OF SONG** · December 2026.
 
-- Homepage and current edition launch: `/`
-- Official ISC 156 entry desk: `/submit.html`
-- Submission deadline: **2026-11-14 17:00 Europe/Istanbul** (2026-11-14T14:00:00Z)
-- Accepted links: YouTube, YouTube Music and Spotify track
-- One active entry per delegation. Existing delegation codes and remembered sessions carry forward.
-- ISC 155 completed results: `/results.html`
-- Permanent edition archive: `/archive.html`
+- Homepage: `/`
+- Permanent edition hub: `/editions/157/`
+- Official ISC 157 entry desk: `/submit.html`
+- Submission deadline: to be announced; the authoritative window is stored in Supabase.
+- Accepted links: YouTube, YouTube Music and Spotify track.
+- One active entry per delegation. Permanent delegation codes and remembered browser sessions carry forward.
+- ISC 156 results: `/editions/156/`, `/results.html?revealed=1` and `/results-reveal.html`.
+- Voting for ISC 157 remains closed until the line-up and scoring scheme are finalized.
+- Permanent edition archive: `/archive.html`.
 
-The `entry_submissions` and `edition_submission_windows` records are edition-scoped in Supabase. ISC 155 is archived; ISC 156 submissions are independently stored.
+Entry submissions and submission windows are edition-scoped. The homepage and edition hub read the ISC 157 window from the public submission context; the entry desk explicitly targets edition 157 for all RPCs. Do not copy previous editions' submissions or ballots.
