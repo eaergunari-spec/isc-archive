@@ -3,6 +3,7 @@ const SUPABASE_KEY = 'sb_publishable_Zw8H9mMmUop7wkYNKtZB3Q_7dM1QHut';
 const { createClient } = supabase;
 const db = createClient(SUPABASE_URL, SUPABASE_KEY);
 
+const EXPECTED_EDITION = Number(document.body.dataset.edition || 156);
 let context = null;
 let edition = null;
 let scheme = null;
@@ -476,9 +477,9 @@ async function init() {
 
   context = data;
   edition = data.edition;
-  if (Number(edition?.edition_number) !== 156) {
-    countrySelect.innerHTML = '<option>ISC 156 şu anda aktif edisyon değil</option>';
-    loginMessage.textContent = 'ISC 156 dışındaki edisyon için bu oylama odası kullanılamaz.';
+  if (Number(edition?.edition_number) !== EXPECTED_EDITION) {
+    countrySelect.innerHTML = `<option>ISC ${EXPECTED_EDITION} şu anda aktif edisyon değil</option>`;
+    loginMessage.textContent = `ISC ${EXPECTED_EDITION} dışındaki edisyon için bu oylama odası kullanılamaz.`;
     return;
   }
   scheme = data.voting_scheme;
@@ -510,7 +511,7 @@ async function init() {
 
   applyRuntimeChrome();
   populateCountries();
-  validateConfiguration();
+  if (!validateConfiguration()) return;
 
   const resumeState = await tryResumeRememberedDelegation();
   if (resumeState === true || resumeState === 'blocked') return;
@@ -552,7 +553,7 @@ function applyRuntimeChrome() {
     ? `En üstteki ${POINTS.length} entry ${pointLabel} puanlarını alır; kalan ${unscored} entry puan alamaz.`
     : `Her uygun entry bir puan slotuna yerleşir: ${pointLabel}.`;
 
-  voteIntro.innerHTML = `${entries.length} entry. <strong>${pointLabel}</strong> puan sistemi. ${escapeHtml(selfRule)}`;
+  voteIntro.innerHTML = `${entries.length ? entries.length+' entry' : 'Line-up pending'}. <strong>${pointLabel}</strong> puan sistemi. ${escapeHtml(selfRule)}`;
   slotExplainer.innerHTML = `<strong>Puanlar yerinde kalır, şarkılar hareket eder.</strong> ${escapeHtml(scoreRule)}`;
   ballotHelpCopy.innerHTML = `<strong>${POINTS[0] ?? 'En yüksek'} puan en üstte.</strong> Kartları sağdaki sürükleme tutamacından taşı.${unscored > 0 ? ' Puan çizgisinin altındaki entry’ler puan almaz.' : ''}`;
 }
@@ -576,7 +577,7 @@ function validateConfiguration() {
   if (!valid) {
     countrySelect.disabled = true;
     enterVoting.disabled = true;
-    loginMessage.textContent = 'Bu edisyonun voting scheme’i katılımcı sayısıyla uyumlu değil. Control Room yapılandırmasını kontrol et.';
+    loginMessage.textContent = !entries.length ? 'Resmî yarışmacı listesi henüz yayımlanmadı. Oylama başlamadan önce burada duyurulacak.' : 'Bu edisyonun puan şeması katılımcı sayısıyla uyumlu değil.';
   }
   return valid;
 }
@@ -584,7 +585,7 @@ function validateConfiguration() {
 
 function openBallotFromData(data, slug, options = {}) {
   const { scroll = true, remembered = false } = options;
-  if (Number(data?.edition_number) !== 156) {
+  if (Number(data?.edition_number) !== EXPECTED_EDITION) {
     loginMessage.textContent = 'Güvenlik kontrolü: Başka bir edisyonun pusulası bu ekranda açılamaz.';
     return false;
   }
