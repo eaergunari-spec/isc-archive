@@ -21,3 +21,6 @@ Entry submissions and submission windows are edition-scoped. The homepage and ed
 - Submissions closed; seven submissions preserved. The official entries and running order must be finalized before voting opens.
 - Database scheme: 12–10–8–6–4–2, no self-vote, six distinct slots, 42 points per ballot; 294 points if all seven vote.
 - Edition-scoped participation is stored in public.edition_participation (RLS enabled; no direct public access). Submission RPCs enforce exclusions; official voting requires entries of the current edition.
+
+- ISC 157 voting room: `/vote.html`; results and reveal: `/editions/157/results.html` and `/editions/157/results-reveal.html`. These use current-edition server data and reject another edition or unrevealed ballots. Legacy ISC 156 root result and replay URLs remain archived. On archiving 157, create its immutable final snapshot as for 156.
+- Official entry writes reject any country with edition status not_participating or withdrawn.
