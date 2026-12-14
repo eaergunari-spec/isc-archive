@@ -179,6 +179,7 @@
       });
       if (!data?.ok) {
         if (data?.reason === 'invalid_session') clearSession();
+        if (data?.reason === 'not_participating') setMessage($('auth-message'), 'Hatırlanan delegasyon ISC 157’ye katılmıyor. Kalıcı kodu korunuyor.', 'error');
         return false;
       }
       state.token = remembered.token;
@@ -218,7 +219,7 @@
           $('auth-message'),
           issued?.reason === 'invalid_code'
             ? 'Kod seçtiğin delegasyonla eşleşmedi.'
-            : 'Delegasyon doğrulanamadı.',
+            : (issued?.reason === 'not_participating' ? 'Bu delegasyon ISC 157’ye katılmıyor.' : 'Delegasyon doğrulanamadı.'),
           'error'
         );
         return;

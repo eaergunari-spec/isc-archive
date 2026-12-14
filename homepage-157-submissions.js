@@ -19,6 +19,8 @@
       if(!response.ok)throw Error('request failed');
       const data=await response.json();
       if(!data?.ok||data.edition?.edition_number!==157)throw Error('edition mismatch');
+      const eligible=(data.participation||[]).filter(x=>x.status==='participating').length;
+      if(eligible) set('[data-entry-count]',String(data.submissions?.received??0)+' / '+eligible);
       open=Boolean(data.submissions?.open);closesAt=data.submissions?.closes_at||null;valid=true;
     }catch(_){valid=false;}
     render();

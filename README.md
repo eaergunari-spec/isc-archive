@@ -15,3 +15,9 @@ Current edition: **ISC 157 — THE SEASON OF SONG** · December 2026.
 - Permanent edition archive: `/archive.html`.
 
 Entry submissions and submission windows are edition-scoped. The homepage and edition hub read the ISC 157 window from the public submission context; the entry desk explicitly targets edition 157 for all RPCs. Do not copy previous editions' submissions or ballots.
+
+### ISC 157 participation and scoring
+- Seven confirmed delegations; Verde Verano is **not_participating** for edition 157 only. Permanent membership and codes are unchanged.
+- Submissions closed; seven submissions preserved. The official entries and running order must be finalized before voting opens.
+- Database scheme: 12–10–8–6–4–2, no self-vote, six distinct slots, 42 points per ballot; 294 points if all seven vote.
+- Edition-scoped participation is stored in public.edition_participation (RLS enabled; no direct public access). Submission RPCs enforce exclusions; official voting requires entries of the current edition.
