@@ -24,3 +24,6 @@ Entry submissions and submission windows are edition-scoped. The homepage and ed
 
 - ISC 157 voting room: `/vote.html`; results and reveal: `/editions/157/results.html` and `/editions/157/results-reveal.html`. These use current-edition server data and reject another edition or unrevealed ballots. Legacy ISC 156 root result and replay URLs remain archived. On archiving 157, create its immutable final snapshot as for 156.
 - Official entry writes reject any country with edition status not_participating or withdrawn.
+
+### ISC 157 line-up launch — 15 December
+Official entries are published in running order (GD, UK, SUPERLAND, RLP, CABURYA, KIRMIZI, STJOHN). Voting opens with no closing time specified; set it in the control room when announced. Playlist links are supplied by the organizer; individual entry links remain available.
