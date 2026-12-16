@@ -553,7 +553,7 @@ function applyRuntimeChrome() {
     ? `En üstteki ${POINTS.length} entry ${pointLabel} puanlarını alır; kalan ${unscored} entry puan alamaz.`
     : `Her uygun entry bir puan slotuna yerleşir: ${pointLabel}.`;
 
-  voteIntro.innerHTML = `${entries.length ? entries.length+' entry' : 'Line-up pending'}. <strong>${pointLabel}</strong> puan sistemi. ${escapeHtml(selfRule)}`;
+  voteIntro.innerHTML = `${entries.length ? entries.length+' şarkı' : 'Yarışmacılar henüz açıklanmadı'}. <strong>${pointLabel}</strong> puan sistemi. ${escapeHtml(selfRule)}`;
   slotExplainer.innerHTML = `<strong>Puanlar yerinde kalır, şarkılar hareket eder.</strong> ${escapeHtml(scoreRule)}`;
   ballotHelpCopy.innerHTML = `<strong>${POINTS[0] ?? 'En yüksek'} puan en üstte.</strong> Kartları sağdaki sürükleme tutamacından taşı.${unscored > 0 ? ' Puan çizgisinin altındaki entry’ler puan almaz.' : ''}`;
 }
