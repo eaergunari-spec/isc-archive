@@ -32,7 +32,7 @@ h1{font:400 clamp(52px,7.2vw,108px)/.91 Georgia,"Times New Roman",serif;letter-s
 <body>
 <header class="topbar"><div class="shell"><a class="brand" href="../" aria-label="ISC ana sayfa"><strong>ISC</strong><span>Post<br>Office</span></a><div class="edition">The Season of Song<b>Aralık 2026 · ISC 157</b></div></div></header>
 <main>
-<section class="hero"><div class="shell herogrid"><div><div class="eyebrow">Yedi ülkeden, bir ülkeye.</div><h1>Dear<br><em>Verde Verano.</em></h1><p class="sub">Wish you were here.</p><p>Bu kez mikrofon ülkelerde. Bir şarkıyı, bir anıyı, belki söylenmemiş bir şeyi hatırlayalım. Ne düşünüyorsan yaz; sonra VV'ye küçük bir mektup bırak.</p><a class="primary" href="#write">Kartpostalını yaz <span class="arrow" aria-hidden="true">↘</span></a></div>
+<section class="hero"><div class="shell herogrid"><div><div class="eyebrow">Yedi ülkeden, bir ülkeye.</div><h1>Dear<br><em>Verde Verano.</em></h1><p class="sub">Wish you were here.</p><p>Bu kez mikrofon ülkelerde. Bir şarkıyı, bir anıyı, belki söylenmemiş bir şeyi hatırlayalım. Ne düşünüyorsan yaz; sonra VV'ye küçük bir mektup bırak.</p><a class="primary" id="start-writing" href="#write">Kartpostalını yaz <span class="arrow" aria-hidden="true">↘</span></a></div>
 <div class="art" aria-hidden="true"><div class="spark s1">✧</div><div class="envelope"></div><div class="hero-card"><div class="stamp"><span>ISC 157</span><span class="tree">✦</span><span>WINTER POST</span></div><div class="postmark">ISC<br>DEC<br>2026</div><small>To: Verde Verano</small><strong>Bir yerin<br>hep var.</strong><div class="line"></div><div class="line"></div></div><div class="wax">VV</div><span class="spark s2">✧</span><span class="spark s3">✦</span></div>
 </div></section>
 <section class="invite-band"><div class="shell"><div class="address">Gönderen<b id="sender">ISC delegasyonu</b></div><div class="preview-tag" id="mode">Önizleme · Bu bağlantıdan gerçek kart gönderilmez.</div></div></section>
@@ -79,6 +79,7 @@ const params=new URLSearchParams(location.hash.slice(1));
 const slug=params.get('from'), token=params.get('invite');
 const invited=Object.hasOwn(countries,slug)&&/^[A-Za-z0-9_-]{32}$/.test(token||'');
 let step=0, sending=false;
+$('start-writing').addEventListener('click',e=>{e.preventDefault();$('write').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
 const titles=['Kartı hazırla','Dürüstçe','Mektubunu yaz','Son kontrol'];
 for(const [key,name] of Object.entries(countries)){const opt=document.createElement('option'); opt.value=key; opt.textContent=name; $('country').append(opt)}
 if(invited){$('preview-country').hidden=true;$('country').value=slug;$('sender').textContent=countries[slug];$('mode').textContent='Bu davet delegasyonuna özel. Kartın diğer ülkeler tarafından okunmaz.'}
